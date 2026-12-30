@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rodrigo Lauande, corretor de imóveis em São Luís</title>
+<meta name="claude:search" content="Site do corretor de imóveis Rodrigo Lauande, em São Luís. Abre com um filme 3D de um apartamento de frente para o mar, mostra seis destaques, mais de 500 imóveis anunciados desde 2023 com vídeo ou link do post, filtros, e um mapa 3D da cidade com os preços e o sol de cada hora nos prédios. Fundo cinza-escuro neutro.">
+<meta name="description" content="Apartamentos, coberturas e casas em São Luís, com Rodrigo Lauande, CRECI-MA 7330. Fale direto pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1B1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B1B1A'/%3E%3Cpath d='M7 14h18M7 14v11M25 14v11M11 14V8h14v6' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* cinza neutro: a cor vem das fotos. --luz só no mapa, nos imóveis à venda */
+  color-scheme:dark;--tinta:#F2F1EE;--suave:#A6A4A0;--linha:#F2F1EE1F;--fundo:#1B1B1A;--apoio:#252524;--alto:#323230;--mar:#F2F1EE;--mar-claro:#fff;--escrito:#1B1B1A;--luz:#E9AE4F;
+  --borda:max(clamp(20px,5vw,64px),(100vw - 1280px)/2);--faixa:clamp(56px,9vw,120px);--curva:cubic-bezier(.22,.7,.2,1)
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--tinta);background:var(--fundo)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+h1,h2,h3{font-weight:500;line-height:1.1;text-wrap:balance}
+h1,h2{letter-spacing:-.028em}
+h2{font-size:clamp(28px,3.2vw,44px)}
+p{text-wrap:pretty}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mar);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:0;border-radius:8px;background:var(--mar);color:var(--escrito);font-weight:500;text-decoration:none;cursor:pointer;transition:background-color .16s var(--curva)}
+.btn:hover{background:var(--mar-claro)}
+.btn.claro{background:#fff;color:var(--escrito)}
+.btn.claro:hover{background:#E4E2DE}
+.btn.linha{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linha)}
+.btn.linha:hover{background:var(--apoio)}
+
+header{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;gap:32px;height:72px;padding:0 var(--borda);transition:color .2s var(--curva),background-color .2s var(--curva)}
+header a:not(.btn){text-decoration:none;font-size:16px}
+header a:not(.btn):hover{text-decoration:underline}
+header .marca{font-weight:600;font-size:20px!important;letter-spacing:-.02em;margin-right:auto}
+header .btn{min-height:40px;padding:4px 16px;font-size:16px}
+header .abre-menu{display:none}
+header.claro{color:#fff}
+header.claro .btn:not(.abre-menu){background:#fff;color:var(--escrito)}
+header.papel{background:var(--fundo);box-shadow:0 1px 0 var(--linha)}
+#menu{position:fixed;inset:64px 0 auto;width:100%;max-width:none;border:0;padding:8px var(--borda) 24px;background:var(--fundo);color:var(--tinta);box-shadow:0 1px 0 var(--linha)}
+#menu a{display:block;padding:16px 0;border-bottom:1px solid var(--linha);font-size:20px;text-decoration:none}
+
+/* filme: o scroll anda pela cobertura */
+.filme{height:360vh;position:relative;background:#9DB6D8}
+.palco{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;color:#fff}
+.palco canvas,.palco picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veu{position:absolute;inset:0;opacity:0;background:linear-gradient(#12121199,#12121100 24%)}
+.cena{position:absolute;inset:0 0 auto;height:100vh;height:100svh;visibility:hidden;--o:0}
+.cena :is(h1,h2,p,.rosto,.btn),.abre .pe::before{opacity:var(--o)}
+.abre{color:#1B1B1A;--o:1;visibility:visible}
+.abre h1{position:absolute;inset:24vh var(--borda) auto;margin:auto;max-width:18ch;text-align:center;font-size:clamp(36px,5vw,72px);line-height:1.04}
+.abre .pe{isolation:isolate;position:absolute;inset:auto 0 0;padding:96px var(--borda) 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#fff}
+.abre .pe::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#121211B3,#12121100)}
+.abre .pe strong{font-weight:500;font-size:20px}
+.junto{white-space:nowrap}
+
+/* imóveis */
+.imoveis,.corretor{padding:var(--faixa) var(--borda)}
+.topo p{margin-top:12px;color:var(--suave);max-width:54ch}
+.vidro{background:#2A2A29CC;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px var(--linha)}
+.filtro{position:sticky;top:80px;z-index:5;display:flex;align-items:center;gap:8px;margin:32px 0;padding:8px;border-radius:99px}
+.bairros{display:flex;gap:4px;min-width:0;flex:1;padding:8px;margin:-8px;overflow-x:auto;scrollbar-width:none;border-radius:99px;position:relative;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain;
+  -webkit-mask:linear-gradient(90deg,#0000,#000 var(--e,0px),#000 calc(100% - var(--d,0px)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--e,0px),#000 calc(100% - var(--d,0px)),#0000)}
+.bairros.rola{cursor:grab}
+.bairros.pega,.bairros.pega button{cursor:grabbing}
+.pilula{position:absolute;left:0;top:8px;height:44px;border-radius:99px;background:var(--mar);transition:translate .4s var(--curva),width .4s var(--curva),scale .3s var(--curva),background-color .2s,box-shadow .2s}
+/* segurou: vira uma gota de vidro que segue o dedo */
+.solta .pilula{background-color:#F2F1EE2E;box-shadow:inset 0 1px 1px #ffffff80,inset 0 0 0 1px #ffffff4D,inset 0 0 10px #F2F1EE33,0 4px 12px -4px #0008;transition:scale .25s var(--curva),background-color .2s,box-shadow .2s}
+.solta,.solta button{cursor:grabbing!important}
+.filtro .solta button[aria-pressed]{background:none;color:var(--tinta)}
+.filtro .solta button.perto[aria-pressed]{color:var(--mar)}
+.filtro button,.filtro select{position:relative;flex:none;min-height:44px;padding:8px 16px;border:0;border-radius:99px;background:none;color:var(--tinta);font:inherit;font-size:16px;cursor:pointer;transition:color .16s var(--curva),background-color .16s var(--curva)}
+.filtro button:hover{background:#F2F1EE1F}
+.filtro button[aria-pressed=true]{background:none;color:var(--escrito);cursor:grab;touch-action:none;-webkit-touch-callout:none}
+.filtro :focus-visible{outline-offset:-3px;border-radius:99px}
+.filtro label{flex:none;border-left:1px solid var(--linha);padding-left:4px}
+.filtro label span{position:absolute;clip-path:inset(50%)}
+.grade{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+.cartao{position:relative}
+.capa{position:relative;overflow:hidden;border-radius:10px;background:var(--apoio)}
+.img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--apoio) 0 0/300% 300% no-repeat}
+.capa .img{border-radius:0;transition:scale .5s var(--curva)}
+.cartao:hover .capa .img{scale:1.03}
+/* o nome do prédio é escrito na capa pela página: nítido em qualquer tela */
+.capa::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,#0D0D0CF2,#0D0D0CA6 38%,#0D0D0C00);pointer-events:none}
+.letreiro{position:absolute;z-index:1;inset:auto 16px 16px;color:#fff}
+.letreiro h3{font-size:20px;line-height:1.18;letter-spacing:-.015em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.letreiro p{margin-top:4px;color:#D9D7D3;font-size:15px;line-height:1.3}
+.selo{position:absolute;z-index:1;left:12px;top:12px;padding:4px 10px;border-radius:6px;background:#1B1B1AE6;font-size:14px;line-height:20px;pointer-events:none}
+.cartao .preco{margin-top:14px;font-size:21px;font-weight:500;letter-spacing:-.015em;line-height:1.2;font-variant-numeric:tabular-nums}
+.leva{position:absolute;inset:0;z-index:2;width:100%;padding:0;border:0;border-radius:10px;background:none;overflow:hidden;text-indent:-999px;cursor:pointer}
+.cartao .leva:focus-visible{outline:0}
+.cartao:has(.leva:focus-visible){outline:2px solid var(--mar);outline-offset:8px;border-radius:10px}
+.fatos{margin-top:4px;color:var(--suave);font-size:16px;font-variant-numeric:tabular-nums}
+.mais{margin:48px auto 0;display:flex}
+.mais[hidden]{display:none}
+.nada{color:var(--suave)}.nada button{padding:12px 0;border:0;background:none;color:var(--mar);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.nota{color:var(--suave);font-size:15px;margin-top:8px}
+
+/* filtros: uma folha */
+.filtro{margin:28px 0 0!important}
+.campo{position:relative;min-width:0}
+.campo>button,.resumo select,.resumo label,.resumo .abrir,.ativos button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid var(--linha);border-radius:99px;background:none;color:var(--tinta);font:inherit;font-size:16px;cursor:pointer;transition:background-color .16s var(--curva)}
+.caixa{display:flex;flex-wrap:wrap;gap:8px}
+.caixa button{min-height:44px;min-width:48px;padding:8px 14px;border:0;border-radius:8px;background:#F2F1EE14;font-size:16px;cursor:pointer;transition:background-color .16s var(--curva)}
+.caixa button:hover{background:#F2F1EE26}
+.caixa button[aria-pressed=true]{background:var(--mar);color:var(--escrito)}
+.caixa small{flex:1 0 100%;color:var(--suave);font-size:14px;line-height:1.4}
+.regua{flex:1 0 100%}
+.regua output{display:block;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+.trilha{position:relative;height:44px;margin-top:4px}
+.trilha::before{content:"";position:absolute;inset:20px 0;border-radius:4px;background:linear-gradient(90deg,#F2F1EE26 var(--a,0%),var(--mar) 0 var(--b,100%),#F2F1EE26 0)}
+.trilha input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.trilha input::-webkit-slider-runnable-track{height:44px;background:none}
+.trilha input::-moz-range-track{height:44px;background:none}
+.trilha input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:8px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0008;pointer-events:auto;cursor:grab}
+.trilha input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0008;pointer-events:auto;cursor:grab}
+.trilha input:focus-visible{outline:0}
+.trilha input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--mar);outline-offset:2px}
+.trilha input:focus-visible::-moz-range-thumb{outline:3px solid var(--mar);outline-offset:2px}
+.resumo{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 28px}
+.resumo .conta{margin:0 auto 0 8px;font-variant-numeric:tabular-nums}
+.resumo .conta span{color:var(--suave)}
+.resumo select{background:var(--fundo)}
+.ativos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ativos:empty{display:none}
+.ativos button{background:#F2F1EE1F;border-color:transparent}
+.ativos svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+.ativos .limpa{background:none;color:var(--suave);text-decoration:underline;text-underline-offset:4px}
+
+/* textos da ficha */
+.ficha .texto{flex:none;white-space:pre-line}
+.tela .img{border-radius:0}
+.ficha .texto.curto{display:none}
+.ficha .tudo{align-self:flex-start;margin:8px 0 20px;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 0;border:0;background:none;color:var(--mar);cursor:pointer}
+.ficha .quando{margin-top:4px;color:var(--suave);font-size:15px}
+.ficha .btn+.btn{margin-top:8px}
+.ficha .btn.linha:hover{background:var(--alto)}
+/* barra de baixo, só no celular */
+.baixo{display:none;position:fixed;z-index:9;inset:auto 0 0;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);background:#1B1B1AF2;box-shadow:0 -1px 0 var(--linha);transition:translate .3s var(--curva)}
+.baixo.fora{translate:0 110%;visibility:hidden}
+.baixo :is(a,button){position:relative;display:grid;justify-items:center;align-content:center;gap:2px;height:64px;border:0;background:none;color:var(--suave);font-size:13px;line-height:1.3;text-decoration:none;cursor:pointer}
+.baixo [aria-current]{color:var(--mar)}
+.baixo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ficha do imóvel */
+dialog{margin:auto;width:min(960px,calc(100vw - 48px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:12px;background:var(--apoio);color:var(--tinta);overflow:hidden}
+dialog[open]{display:grid;grid-template-columns:1fr 1fr}
+dialog::backdrop{background:#0D0D0CCC}
+#filtros{width:min(620px,100vw);height:auto;max-height:calc(100dvh - 48px)}
+#filtros[open]{display:flex;flex-direction:column}
+#filtros .cabeca{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 4px 20px}
+#filtros .cabeca h3{font-size:20px}
+#filtros .cabeca button{min-height:44px;padding:8px 12px;border:0;background:none;color:var(--suave);cursor:pointer}
+#filtros .campos{display:block;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 8px}
+.campo{padding:16px 0;border-top:1px solid var(--linha)}
+.campo:first-child{border:0}
+.campo>button{min-height:0;padding:0;border:0;margin-bottom:12px;color:var(--tinta)!important;font-weight:500;pointer-events:none}
+.campo>button::after{display:none}
+.campo.numeros .caixa button{flex:1 1 0;padding:8px 4px}
+label.campo{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer}
+label.campo input{width:20px;height:20px;margin:0;accent-color:var(--mar)}
+#filtros .rodape{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);background:var(--apoio)}
+.tela{position:relative;background:#111110;min-height:min(680px,calc(100dvh - 48px))}
+.tela :is(video,img){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ficha{padding:32px;overflow-y:auto;max-height:calc(100dvh - 48px);display:flex;flex-direction:column}
+.ficha .fecha{align-self:flex-end;min-height:44px;margin:-12px -12px 12px;padding:8px 12px;border:0;background:none;border-radius:8px;color:var(--suave);cursor:pointer}
+.ficha .fecha:hover{background:var(--apoio)}
+.ficha .preco{font-size:32px;font-weight:500;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}
+.ficha h2{margin-top:12px;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.ficha .onde{color:var(--suave)}
+.ficha .texto{margin-top:20px}
+.ficha .dados{margin-top:20px;font-size:18px;line-height:1.45}
+.ficha .btn{margin-top:auto}
+.ficha .fonte{margin-top:8px;text-align:center;font-size:15px;color:var(--suave)}
+.ficha .fonte{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}
+.ficha .fonte :is(a,button){display:inline-block;padding:10px;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+
+/* destaques: três fotos altas por vez, que trocam sozinhas; nome e preço embaixo */
+.destaques{padding:clamp(48px,6vw,80px) var(--borda) 0}
+.destaques>.topo{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.vitral{list-style:none;padding:0;margin-top:28px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 56px)/3);gap:28px;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.peca{position:relative;scroll-snap-align:start}
+.peca .fotos{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--apoio)}
+.peca img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.07;transition:opacity 1s var(--curva),scale 6s linear}
+.peca img.on{opacity:1;scale:1}
+.peca .bairro{position:absolute;left:20px;bottom:20px;padding:4px 12px;background:var(--mar);color:var(--escrito);font-size:14px;font-weight:500;line-height:20px}
+.peca h3{margin-top:18px;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em;line-height:1.2}
+.peca:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.peca .preco{margin-top:4px;color:var(--suave);font-size:18px;font-variant-numeric:tabular-nums}
+.peca .leva{border-radius:0}
+.peca .leva:focus-visible{outline-offset:-4px}
+/* prateleira */
+.prateleira{margin-top:clamp(40px,5vw,64px)}
+.prateleira .topo{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:none}
+.prateleira .topo p{margin-top:8px;color:var(--suave)}
+.fita{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,21vw,292px);gap:20px;margin:28px calc(var(--borda)*-1) 0;padding:0 var(--borda) 4px;overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding:0 var(--borda);scrollbar-width:none;overscroll-behavior-x:contain}
+.fita>*{scroll-snap-align:start}
+.fita .todos a{display:grid;place-items:center;aspect-ratio:4/5;padding:24px;border-radius:10px;background:var(--apoio);font-size:20px;font-weight:500;line-height:1.3;text-align:center;text-decoration:none}
+.fita .todos a:hover{background:var(--alto)}
+.passa{display:flex;gap:8px}
+.passa button{width:48px;height:48px;border:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 1px var(--linha);cursor:pointer}
+.passa button:hover:not(:disabled){background:var(--apoio)}
+.passa button:disabled{visibility:hidden}
+.passa svg{display:block;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* mapa */
+.mapa{background:var(--fundo);padding:var(--faixa) 0 24px}
+.mapa .topo,.mapa .nota{padding:0 var(--borda)}
+.mapa .topo p{margin-top:12px;color:var(--suave)}
+.cidade{position:relative;height:min(84vh,860px);height:min(84svh,860px);margin-top:24px;overflow:hidden}
+.cidade canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s var(--curva);touch-action:none;cursor:grab;outline-offset:-3px}
+.cidade canvas:active{cursor:grabbing}
+.cidade.pronto canvas{opacity:1}
+.pinos{position:absolute;inset:0;isolation:isolate;overflow:hidden;pointer-events:none}
+.pino{position:absolute;left:0;top:0;touch-action:none;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}
+.pino span{position:absolute;bottom:12px;left:0;translate:-50% 0;padding:4px 10px;border-radius:99px;background:#fff;color:var(--escrito);font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 4px 12px -4px #0009;transition:background-color .16s,color .16s}
+.pino::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:12px;background:var(--luz)}
+.pino.velho span,.pino.perto span{background:var(--alto);color:var(--tinta)}
+.pino.velho::before{background:#A3977F}
+.pino.ponto.velho span{background:#A3977F}
+.pino:hover span,.pino.ativo span{background:var(--luz);color:var(--escrito)}
+.pino.some{display:none}
+.pino.ponto span{bottom:-7px;width:14px;height:14px;padding:0;overflow:hidden;text-indent:99px;background:var(--luz);box-shadow:0 0 0 2px var(--fundo)}
+.pino.ponto::before{display:none}
+.pino.ponto::after{content:"";position:absolute;inset:-16px}
+.pino i{font-style:normal;opacity:.65}
+.pino:not(.ponto) span::after{content:"";position:absolute;inset:-8px}
+.pino.junto{display:none}
+.nome{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;line-height:20px;font-weight:500;color:#C9C7C2;opacity:0;transition:opacity .25s;text-shadow:0 0 3px #1B1B1A,0 0 3px #1B1B1A,0 0 6px #1B1B1A}
+.nome.bairro{font-size:16px;color:var(--tinta)}
+.nome.agua{color:#8B8A86;font-weight:400;text-shadow:none}
+.nome.lugar{font-weight:400}
+.espera{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:96px;background:var(--fundo) url(mapa-largo.webp) center/cover;transition:opacity .8s var(--curva),visibility .8s}
+.espera p{padding:8px 16px;border-radius:99px;background:var(--apoio);box-shadow:0 0 0 1px var(--linha);font-size:15px;text-align:center}
+.pronto .espera{opacity:0;visibility:hidden}
+.cidade:not(.pronto) .lupa{visibility:hidden}
+.cidade.cheia{position:fixed;inset:0;z-index:30;height:auto;margin:0;background:var(--fundo)}
+.cheia :is(.lupa,.cartela){top:16px}
+.lupa{position:absolute;right:var(--borda);top:20px;display:grid;border-radius:12px;background:var(--apoio);box-shadow:0 0 0 1px var(--linha);overflow:hidden}
+.lupa button{width:48px;height:48px;border:0;background:none;cursor:pointer}
+.lupa button+button{border-top:1px solid var(--linha)}
+.lupa button:hover,.lupa button[aria-pressed=true]{background:var(--alto)}
+.lupa svg{display:block;width:20px;height:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cidade .lupa :focus-visible{outline-offset:-3px}
+.cartela{position:absolute;left:var(--borda);top:20px;width:360px;max-width:calc(100% - var(--borda)*2);padding:12px;border-radius:16px;background:var(--apoio);box-shadow:0 0 0 1px var(--linha),0 16px 40px -16px #000A}
+.cartela ul{list-style:none;padding:0;max-height:min(340px,42vh);overflow-y:auto;overscroll-behavior:contain}
+.cartela li{position:relative;display:flex;gap:16px;align-items:center}
+.cartela li+li{margin-top:12px;padding-top:12px;border-top:1px solid var(--linha)}
+.cartela .img{flex:none;width:84px;height:105px;border-radius:8px}
+.cartela li :is(button,a){text-decoration:none;flex:1;padding:0;border:0;background:none;text-align:left;line-height:1.35;cursor:pointer}
+.cartela li :is(button,a)::after{content:"";position:absolute;inset:0}
+.cartela strong{display:block;font-size:20px;font-weight:500;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.cartela p{margin-top:12px;font-size:14px;color:var(--suave)}
+.cartela .ver-sol{display:block;min-height:44px;margin:8px 0 -12px;padding:8px 0;border:0;background:none;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.dia .pinos{display:none}
+.luz{position:absolute;left:50%;bottom:20px;translate:-50%;width:min(420px,100% - 24px);padding:12px 16px 14px;border-radius:16px;background:var(--apoio);box-shadow:0 0 0 1px var(--linha),0 16px 40px -16px #000A}
+.luz[hidden]{display:none}
+.luz .linha{display:flex;justify-content:space-between;align-items:center}
+.luz button{min-height:44px;margin-right:-12px;padding:8px 12px;border:0;background:none;color:var(--suave);cursor:pointer}
+.luz output{font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+.luz .trilha{margin-top:0}.luz .trilha input{pointer-events:auto}
+.luz p{font-size:14px;color:var(--suave)}
+.cartela .fecha{position:absolute;right:4px;bottom:0;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--suave);font-size:14px;cursor:pointer}
+
+/* sobre mim, clientes */
+.corretor{display:grid;grid-template-columns:5fr 7fr;gap:clamp(56px,6vw,88px) clamp(40px,6vw,88px);align-items:center}
+.retrato{position:relative;margin:0 24px 24px 0;padding:12px;box-shadow:inset 0 0 0 1px var(--linha)}
+.retrato img{display:block;width:100%;height:auto}
+.retrato figcaption{position:absolute;right:-24px;bottom:-24px;padding:16px 24px;background:var(--mar);color:var(--escrito);font-size:15px;line-height:1.35}
+.retrato strong{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.eu h2{font-size:clamp(30px,3.9vw,54px);line-height:1.12}
+.eu ul{margin-top:28px;padding:0;list-style:none;color:var(--suave)}
+.eu li{padding:12px 0;border-top:1px solid var(--linha)}
+.eu .btn{margin-top:20px}
+.dizem{grid-column:1/-1}
+.dizem h3{font-size:20px;line-height:1.3}
+.falas{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:20px}
+.falas figure{margin:0;padding:20px 0 0;border-top:1px solid var(--linha)}
+.falas blockquote{margin:0;font-size:18px;line-height:1.5}
+
+footer{display:grid;grid-template-columns:1fr 1fr auto;gap:24px 48px;align-items:start;padding:40px var(--borda);background:#141413;color:#fff;font-size:16px}
+footer address{font-style:normal}
+footer address a{padding:0;display:block;color:#B4B2AE}
+footer strong{font-weight:500}
+footer p{color:#B4B2AE}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:-10px}
+footer a{padding:10px 0;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer :focus-visible{outline-color:#fff}
+footer .fim{grid-column:1/-1;font-size:14px;max-width:90ch}
+
+@media (max-width:900px){
+  html{scroll-padding-top:72px}
+  header{height:64px;gap:8px}
+  header>a:not(.marca):not(.btn){display:none}
+  header .btn:not(.abre-menu){display:none}
+  header .abre-menu{display:inline-flex;background:none;color:inherit;padding:4px 8px;margin-right:-8px;min-height:44px}
+  .filme{height:300vh}
+  .abre h1{inset:17vh var(--borda) auto;inset:17svh var(--borda) auto;font-size:clamp(34px,10.4vw,56px);max-width:12ch}
+  .abre .pe{flex-direction:column;align-items:stretch;gap:16px;padding-bottom:24px}
+  .filtro{position:static}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .filtro{margin-top:20px!important}
+  #filtros{width:100vw;max-width:none;margin:auto 0 0;border-radius:20px 20px 0 0}
+  .caixa button{flex:0 0 auto;padding:8px 12px}
+  .resumo{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 20px}
+  .resumo :is(.abrir,select){display:flex;justify-content:center;width:100%;min-width:0;min-height:48px;border-radius:10px}
+  .resumo .abrir{background:var(--mar);border-color:transparent;color:var(--escrito);font-weight:500}
+  .resumo .abrir:hover{background:var(--mar-claro)}
+  .resumo .conta{grid-column:1/-1;margin:0}
+  .resumo .conta{order:1;padding-top:8px}
+  .ativos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px calc(var(--borda)*-1) 0;padding:0 var(--borda)}
+  .ativos button{flex:none;font-size:15px}
+  .baixo{display:grid}
+  .grade{grid-template-columns:1fr 1fr;gap:24px 12px}
+  .letreiro{inset:auto 12px 12px}.letreiro h3{font-size:17px}.letreiro p{font-size:14px;margin-top:2px}
+  .selo{left:8px;top:8px;padding:2px 8px;font-size:13px;max-width:calc(100% - 56px)}
+  .cartao .preco{margin-top:10px;font-size:18px}
+  .fatos{font-size:14px;line-height:1.45}
+  .mais{width:100%;margin-top:32px}
+  .corretor{grid-template-columns:minmax(0,1fr);gap:48px}
+  .retrato{margin-right:12px}.retrato figcaption{right:-12px;padding:12px 18px}
+  .falas{grid-template-columns:1fr;gap:20px}
+  .vitral{grid-auto-columns:78%;gap:16px;margin:20px calc(var(--borda)*-1) 0;padding:0 var(--borda);scroll-padding:0 var(--borda)}
+  .peca .bairro{left:12px;bottom:12px}
+  .peca h3{margin-top:14px}
+  .fita{grid-auto-columns:min(62vw,260px);gap:12px;margin-top:20px}
+  .passa{display:none}
+  .cidade{height:62vh;height:62svh;margin-top:16px}
+  .espera{background-image:url(mapa-alto.webp)}
+  .cheia .cartela{top:auto}
+  .cheia .lupa{top:calc(12px + env(safe-area-inset-top))}
+  .cheia .cartela{bottom:calc(12px + env(safe-area-inset-bottom))}
+  .lupa{right:12px}
+  /* ficha do ponto: cartões que passam de lado, sem tapar o mapa */
+  .cartela{top:auto;bottom:12px;left:0;right:0;width:auto;max-width:none;padding:0;border-radius:0;background:none;box-shadow:none}
+  .cartela ul{display:flex;gap:8px;max-height:none;overflow:auto hidden;scroll-snap-type:x mandatory;scroll-padding:0 12px;padding:0 12px;scrollbar-width:none}
+  .cartela li{flex:0 0 min(300px,82vw);gap:12px;padding:8px;border-radius:14px;background:var(--apoio);box-shadow:0 0 0 1px var(--linha),0 12px 32px -12px #000C;scroll-snap-align:start;line-height:1.3}
+  .cartela li:only-child{flex-basis:100%}
+  .cartela li+li{margin:0;padding:8px;border:0}
+  .cartela .img{width:72px;height:90px}
+  .cartela li :is(button,a){font-size:15px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+  .cartela strong{font-size:18px}
+  .cartela>p{display:inline-block;margin:8px 0 0 12px;padding:4px 10px;border-radius:99px;background:var(--fundo);font-size:13px}
+  .cartela .ver-sol{position:absolute;top:-52px;left:12px;margin:0;padding:8px 16px;border-radius:99px;background:var(--apoio);box-shadow:0 0 0 1px var(--linha);text-decoration:none}
+  .luz{bottom:12px}.cheia .luz{bottom:calc(12px + env(safe-area-inset-bottom))}
+  .cartela .fecha{top:-52px;bottom:auto;right:12px;min-height:44px;border-radius:99px;background:var(--apoio);box-shadow:0 0 0 1px var(--linha);color:var(--tinta);padding:8px 16px}
+  footer{grid-template-columns:1fr}
+  dialog{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;overflow-y:auto}
+  dialog[open]{display:block}
+  .tela{min-height:0;height:58dvh}
+  .ficha{max-height:none;padding:20px var(--borda) 32px;overflow:visible}
+  .ficha .preco{font-size:28px}
+  .ficha .btn:not(.linha){position:sticky;z-index:1;bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 0 0 12px var(--apoio)}
+  .ficha .fecha{position:fixed;z-index:2;top:12px;right:12px;margin:0;background:var(--alto);color:var(--tinta)}
+}
+@media (min-width:600px) and (max-width:900px){.grade{grid-template-columns:repeat(3,1fr);gap:32px 16px}}
+@media (max-width:339px){.grade{grid-template-columns:1fr}}
+@media (max-width:900px) and (max-height:480px){.abre h1{font-size:34px;max-width:none;top:72px}.abre .pe{flex-direction:row;align-items:center}}
+@media (prefers-reduced-transparency:reduce){.vidro{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--apoio)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.filme{height:100vh}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Rodrigo Lauande","telephone":"+55 98 99158-0508","identifier":"CRECI-MA 7330","areaServed":"São Luís, MA","sameAs":"https://www.instagram.com/rodrigolauande/"}</script>
+</head>
+<body>
+<header id="cab" class="claro">
+  <a class="marca" href="#inicio">Rodrigo Lauande</a>
+  <a href="#destaques">Destaques</a>
+  <a href="#mapa">Mapa</a>
+  <a href="#imoveis">Imóveis</a>
+  <a href="#sobre">Sobre</a>
+  <a class="btn" data-zap="Oi, Rodrigo! Vim pelo seu site.">WhatsApp</a>
+  <button type="button" class="btn abre-menu" popovertarget="menu">Menu</button>
+</header>
+<nav id="menu" popover aria-label="Menu"><a href="#destaques">Destaques</a><a href="#mapa">Mapa</a><a href="#imoveis">Imóveis</a><a href="#sobre">Sobre</a></nav>
+
+<main>
+<section class="filme" id="inicio">
+  <div class="palco">
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="filme/alto.webp"><img src="filme/largo.webp" alt="Vista da varanda de um apartamento de frente para o mar, com navios no horizonte, em 3D" fetchpriority="high"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="veu"></div>
+    <div class="cena abre">
+      <h1>Para cada fase da sua vida, conte comigo</h1>
+      <div class="pe"><p><strong>Rodrigo Lauande</strong><br>Corretor de imóveis em São Luís, <span class="junto">CRECI-MA 7330</span></p><a class="btn claro" href="#imoveis">Ver imóveis</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="destaques" id="destaques">
+  <div class="topo"><h2>Destaques</h2><div class="passa"><button type="button" value="-1" aria-label="Voltar nos destaques"><svg viewBox="0 0 24 24"><path d="M14.5 5.500 8 12l6.500 6.500"/></svg></button><button type="button" value="1" aria-label="Avançar nos destaques"><svg viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button></div></div>
+  <ul class="vitral" tabindex="0" aria-label="Destaques"></ul>
+  <div class="prateleira">
+    <div class="topo"><h2>Imóveis disponíveis</h2><div class="passa"><button type="button" value="-1" aria-label="Voltar na prateleira"><svg viewBox="0 0 24 24"><path d="M14.5 5.500 8 12l6.500 6.500"/></svg></button><button type="button" value="1" aria-label="Avançar na prateleira"><svg viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button></div></div>
+    <ul class="fita" tabindex="0" aria-label="Imóveis disponíveis"></ul>
+  </div>
+</section>
+
+<section class="mapa" id="mapa">
+  <div class="topo"><h2>No mapa</h2></div>
+  <div class="cidade">
+    <div class="espera"><p>Abrindo o mapa</p></div>
+    <div class="pinos"></div>
+    <div class="lupa" role="group" aria-label="Câmera">
+      <button type="button" value="cheio" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+      <button type="button" value="mais" aria-label="Aproximar" title="Aproximar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" value="menos" aria-label="Afastar" title="Afastar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    </div>
+    <div class="cartela" hidden></div>
+  </div>
+  <p class="nota">© OpenStreetMap, Google Open Buildings e Microsoft (ODbL)</p>
+</section>
+
+<section class="imoveis" id="imoveis">
+  <div class="topo"><h2>Todos os imóveis</h2></div>
+  <div class="filtro vidro" role="group" aria-label="Bairro"></div>
+  <dialog id="filtros" aria-label="Filtros"></dialog>
+  <div class="ativos" role="group" aria-label="Filtros em uso"></div>
+  <div class="resumo"></div>
+  <ul class="grade"></ul>
+  <p class="nada" hidden></p>
+  <button type="button" class="btn linha mais"></button>
+</section>
+
+<section class="corretor" id="sobre">
+  <figure class="retrato"><img src="retrato.webp" alt="Rodrigo Lauande sentado à mesa de um apartamento" width="818" height="1022" loading="lazy"><figcaption><strong>Rodrigo Lauande</strong>CRECI-MA 7330</figcaption></figure>
+  <div class="eu">
+    <h2>Eu mesmo gravo os imóveis e mostro por dentro antes da visita.</h2>
+    <ul><li>Corretor de imóveis em São Luís</li><li>Mais de 500 imóveis anunciados desde 2023</li><li>Venda e aluguel</li></ul>
+    <a class="btn" data-zap="Oi, Rodrigo! Vim pelo seu site.">Falar no WhatsApp</a>
+  </div>
+  <div class="dizem">
+    <h3>O que meus clientes dizem</h3>
+    <div class="falas">
+      <figure><blockquote>Nós ficamos muito felizes por você ter feito parte dessa conquista.</blockquote></figure>
+      <figure><blockquote>Graças a Deus tudo certo. Parabéns pelo seu trabalho.</blockquote></figure>
+      <figure><blockquote>Top demais! Rodrigo arrasa, excelente corretor.</blockquote></figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Rodrigo Lauande</strong><br>CRECI-MA 7330</p>
+  <address><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+dos+Holandeses+13+S%C3%A3o+Marcos+S%C3%A3o+Lu%C3%ADs+MA+65075-650" target="_blank" rel="noopener">Avenida dos Holandeses, 13, Quiosque 1<br>São Marcos, São Luís</a></address>
+  <nav aria-label="Rodapé"><a href="https://www.instagram.com/rodrigolauande/" target="_blank" rel="noopener">Instagram</a><a data-zap="Oi, Rodrigo! Vim pelo seu site.">(98) 99158-0508</a></nav>
+  <p class="fim">Preços na data de cada anúncio, confirme antes de decidir. O filme da abertura é uma imagem em 3D. Proposta de site, ainda não aprovada por Rodrigo Lauande.</p>
+</footer>
+
+<dialog id="ficha" aria-labelledby="f-nome"><div class="tela"></div><div class="ficha"></div></dialog>
+<nav class="baixo fora" aria-label="Atalhos">
+  <a href="#imoveis"><svg viewBox="0 0 24 24"><path d="M4 11 12 4.5 20 11M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></svg>Imóveis</a>
+  <a href="#mapa"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.200-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg>Mapa</a>
+  <a data-zap="Oi, Rodrigo! Vim pelo seu site."><svg viewBox="0 0 24 24"><path d="M4 20l1.200-4A8 8 0 1 1 8.200 19z"/><path d="M9 9.200c.300 2.700 3.100 5.500 5.800 5.800l1-1.500-2-1.100-.900.700c-.900-.400-1.600-1.100-2-2l.700-.900L10.500 8.200z"/></svg>WhatsApp</a>
+</nav>
+
+<script src="imoveis.js"></script>
+<script>
+const ZAP = '5598991580508';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const zap = t => `https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
+const ligar = () => $$('[data-zap]').forEach(a => Object.assign(a, {href: zap(a.dataset.zap), target: '_blank', rel: 'noopener'}));
+
+const cidade = $('.cidade'); let mapa3d, irDepois = null;
+
+/* imóveis: tudo que vem de imoveis.js entra como texto, nunca como código */
+const E = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const dinheiro = v => 'R$\u00a0' + v.toLocaleString('pt-BR');
+const preco = i => i.valor ? (i.desde ? 'A partir de ' : '') + dinheiro(i.valor) : i.aluguel ? dinheiro(i.aluguel) + ' por mês' : 'Consulte o valor';
+/* anúncio com mais de 6 meses pode já ter saído: aparece com a data e só quando a pessoa pede */
+const MESES = 'jan fev mar abr mai jun jul ago set out nov dez'.split(' '), quando = d => `${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
+const LIMITE = new Date(Date.now() - 183 * 864e5).toISOString().slice(0, 10), velho = i => !!i.vendido || (i.data ?? '9') < LIMITE;
+const areaDe = i => i.area ?? (parseFloat(String(i.m2 ?? '').replace(/\./g, '').replace(',', '.')) || 0);
+/* capa: um arquivo só (imóvel que o robô pôs) ou um pedaço de uma folha com 9 capas */
+const foto = i => i.capa ? `<span class="img" style="background-image:url(${E(i.capa)});background-size:cover;background-position:center"></span>` : `<span class="img" style="background-image:url(${E(i.folha?.[0])});background-position:${(i.folha?.[1] ?? 0) % 3 * 50}% ${((i.folha?.[1] ?? 0) / 3 | 0) * 50}%"></span>`;
+const post = i => i.post ? `https://www.instagram.com/p/${encodeURIComponent(i.post)}/` : '';
+const fatos = i => [i.m2, ...(i.itens ?? []).filter(t => /su[ií]te|quarto/i.test(t))].filter(Boolean).slice(0, 2);
+const titulo = i => E(i.nome) + (i.nome.includes(i.onde) || i.onde === 'São Luís' ? '' : ', ' + E(i.onde));
+/* com vídeo, abre a ficha aqui; sem vídeo, vai direto para o post no Instagram */
+const noInsta = i => !i.video && !!post(i), temLugar = i => !!i.lugar || i.onde !== 'São Luís' && !i.fora;
+const abre = (n, dentro, classe = '') => noInsta(IMOVEIS[n]) ? `<a ${classe} href="${post(IMOVEIS[n])}" target="_blank" rel="noopener">${dentro}</a>` : `<button type="button" ${classe} data-n="${n}">${dentro}</button>`;
+const onde = i => i.nome.includes(i.onde) || i.onde === 'São Luís' ? '' : i.onde;
+const cartao = n => { const i = IMOVEIS[n]; return `<li class="cartao"><div class="capa">${foto(i)}<div class="letreiro"><h3>${E(i.nome)}</h3>${onde(i) ? `<p>${E(onde(i))}</p>` : ''}</div>${i.vendido ? '<span class="selo">Vendido</span>' : velho(i) ? `<span class="selo">${quando(i.data)}</span>` : ''}</div>
+  <p class="preco">${preco(i)}</p><p class="fatos">${fatos(i).map(E).join(', ')}</p>${abre(n, `${E(i.nome)}, ${preco(i)}, ${i.video ? 'ver o vídeo' : 'ver no Instagram'}`, 'class="leva"')}</li>`; };
+const AGORA = IMOVEIS.filter(i => !velho(i)), curtinho = v => v < 999500 ? `R$ ${Math.round(v / 1e3)} mil` : `R$ ${(v / 1e6).toLocaleString('pt-BR', {maximumFractionDigits: 1})} ${v < 2e6 ? 'milhão' : 'milhões'}`;
+/* ficha: o vídeo só baixa quando a pessoa abre o imóvel */
+const ficha = $('#ficha');
+const noCartao = e => { const b = e.target.closest('[data-n]'); if (b) abrirFicha(+b.dataset.n); };
+$('.grade').addEventListener('click', noCartao);
+function abrirFicha(n) {
+  const i = IMOVEIS[n];
+  ficha.querySelector('.tela').innerHTML = i.video ? `<video src="${E(i.video)}" controls playsinline></video>` : foto(i);
+  ficha.querySelector('.ficha').innerHTML = `<button type="button" class="fecha">Fechar</button><p class="preco">${preco(i)}</p><h2 id="f-nome">${E(i.nome)}</h2><p class="onde">${i.onde === 'São Luís' || i.fora ? E(i.onde) + (i.fora ? ', Maranhão' : '') : E(i.onde) + ', São Luís'}</p>${i.valor && i.aluguel ? `<p class="onde">Aluguel: ${dinheiro(i.aluguel)} por mês</p>` : ''}
+    ${i.data ? `<p class="quando">${i.vendido ? 'Já foi vendido.' : velho(i) ? `Anúncio de ${quando(i.data)}. Pergunte se ainda está disponível.` : `Anúncio de ${quando(i.data)}${i.dataValor ? `, preço de ${quando(i.dataValor)}` : ''}`}</p>` : ''}
+    <p class="dados">${E([...fatos(i), i.vagas && `${i.vagas} ${i.vagas > 1 ? 'vagas' : 'vaga'}`].filter(Boolean).join(', '))}</p><p class="texto curto">${E(i.texto)}</p><button type="button" class="tudo" hidden>Ver a descrição</button>
+    <a class="btn" data-zap="Oi, Rodrigo! Quero saber mais sobre o imóvel ${E(i.nome)}, ${E(i.m2 || i.onde)}. ${post(i)}">Perguntar no WhatsApp</a>
+    <p class="fonte">${post(i) ? `<a href="${post(i)}" target="_blank" rel="noopener">Ver no Instagram</a>` : ''}<button type="button" class="no-mapa" hidden>Ver no mapa</button><button type="button" class="no-sol" hidden>Ver o sol</button></p>`;
+  const noMapa = ficha.querySelector('.no-mapa'), noSol = ficha.querySelector('.no-sol'); noMapa.hidden = !temLugar(i); noMapa.addEventListener('click', () => { ficha.close(); verNoMapa(+n); });
+  noSol.hidden = i.lugar?.[2] !== 'predio'; noSol.addEventListener('click', () => { ficha.close(); verNoMapa(+n, 'sol'); });
+  ligar(); if (!ficha.open) ficha.showModal(); const v = ficha.querySelector('video'); v?.play().catch(e => { if (e.name === 'NotAllowedError') { v.muted = true; v.play().catch(() => {}); } });   // com som; o navegador só barra quando ninguém tocou na página
+  ficha.scrollTop = 0; document.documentElement.style.overflow = 'hidden';
+  const tx = ficha.querySelector('.texto'), tudo = ficha.querySelector('.tudo'); tudo.hidden = !i.texto; tudo.addEventListener('click', () => { tx.classList.remove('curto'); tudo.hidden = true; });
+  history.replaceState(null, '', '#imovel-' + i.id);
+}
+ficha.addEventListener('click', e => { if (e.target === ficha || e.target.closest('.fecha')) ficha.close(); });
+ficha.addEventListener('close', () => { ficha.querySelector('.tela').innerHTML = ''; history.replaceState(null, '', location.pathname + location.search); if (!cidade.classList.contains('cheia')) document.documentElement.style.overflow = ''; });
+$('#menu').addEventListener('click', e => { if (e.target.closest('a')) $('#menu').hidePopover(); });
+
+/* filtros: tudo sai do que está escrito em cada anúncio */
+const MI = 1e6;
+const VENDAS = [0, .3, .4, .5, .6, .8, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 7, 10].map(v => v * MI).concat(Infinity), MENSAIS = [0, 2, 3, 4, 5, 6, 8, 10, 15, 20].map(v => v * 1e3).concat(Infinity), AREAS = [0, 40, 60, 80, 100, 120, 150, 200, 250, 300, 400, 500, 1000, Infinity];
+const ZERO = () => ({neg: '', tipo: '', valor: [0, Infinity], area: [0, Infinity], quartos: 0}); let F = ZERO();
+const NOMES = {quartos: ['quarto', 'quartos']}, QUANTOS = [[0, 'Todos'], [1, '1+'], [2, '2+'], [3, '3+'], [4, '4+'], [5, '5+']];
+const CAMPOS = [['neg', 'Comprar ou alugar', [['', 'Ambos'], ['Comprar', 'Comprar'], ['Alugar', 'Alugar']]], ['tipo', 'Tipo', [['', 'Todos'], ...['Apartamento', 'Casa', 'Cobertura', 'Terreno', 'Comercial'].map(t => [t, t])]], ['valor', 'Preço'], ['quartos', 'Quartos', QUANTOS], ['area', 'Metros quadrados']];
+const regua = k => k === 'area' ? AREAS : F.neg === 'Alugar' ? MENSAIS : VENDAS, numero = (k, v) => k === 'area' ? v.toLocaleString('pt-BR') + ' m²' : v < 1e5 ? dinheiro(v) : curtinho(v);
+const faixaDe = k => { const [a, b] = F[k]; return a && b < Infinity ? `${numero(k, a)} a ${numero(k, b)}` : a ? `A partir de ${numero(k, a)}` : b < Infinity ? `Até ${numero(k, b)}` : ''; };
+const dito = k => F[k] instanceof Array ? faixaDe(k) : NOMES[k] ? F[k] ? `${F[k]}+ ${NOMES[k][+(F[k] > 1)]}` : '' : F[k];
+const filtros = $('#filtros');
+filtros.innerHTML = `<div class="cabeca"><h3>Filtros</h3><button type="button" value="fecha">Fechar</button></div><div class="campos">${CAMPOS.map(([k, nome, ops]) => `<div class="campo${NOMES[k] ? ' numeros' : ''}" data-k="${k}" role="group" aria-label="${nome}"><button type="button" aria-expanded="false">${nome}</button><div class="caixa">${ops ? ops.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join('') : `<div class="regua"><output></output><div class="trilha"><input type="range" min="0" step="1" aria-label="${nome}, de"><input type="range" min="0" step="1" aria-label="${nome}, até"></div></div>`}</div></div>`).join('')}<label class="campo"><input type="checkbox" id="antigos"> Mostrar anúncios com mais de seis meses</label></div><div class="rodape"><button type="button" class="btn linha" value="limpa">Limpar</button><button type="button" class="btn" value="ver"></button></div>`;
+$('.resumo').innerHTML = `<button type="button" class="abrir">Filtros</button><p class="conta" aria-live="polite"></p><select id="ordem" aria-label="Ordem"><option>Mais novos</option><option>Menor preço</option><option>Maior preço</option><option>Maior área</option></select>`;
+/* os botões e as réguas mostram sempre o que está em F */
+function pintarFiltros() {
+  for (const [k, nome] of CAMPOS) {
+    const c = filtros.querySelector(`[data-k=${k}]`), d = dito(k); c.classList.toggle('usa', !!d); c.firstChild.textContent = nome;
+    c.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(F[k]) === b.dataset.v));
+    if (F[k] instanceof Array) { const R = regua(k), u = R.length - 1, [a, b] = c.querySelectorAll('input'), A = R.indexOf(F[k][0]), B = R.indexOf(F[k][1]); a.max = b.max = u; a.value = A; b.value = B; a.style.zIndex = A > u / 2 ? 2 : 1; b.style.zIndex = A > u / 2 ? 1 : 2; const t = c.querySelector('.trilha').style; t.setProperty('--a', A / u * 100 + '%'); t.setProperty('--b', B / u * 100 + '%'); c.querySelector('output').textContent = d || (k === 'area' ? 'Qualquer tamanho' : 'Qualquer valor'); [a, b].forEach((q, n) => q.setAttribute('aria-valuetext', F[k][n] === Infinity ? 'sem limite' : numero(k, F[k][n]))); }
+  }
+  const ativos = CAMPOS.map(c => c[0]).filter(dito).map(k => [k, dito(k)]), X = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>';
+  $('.ativos').innerHTML = ativos.map(([k, t]) => `<button type="button" data-k="${k}" data-t="${E(t)}" aria-label="Tirar ${E(t)}">${E(t)}${X}</button>`).join('') + (ativos.length > 1 ? '<button type="button" class="limpa">Limpar tudo</button>' : '');
+  $('.resumo .abrir').textContent = ativos.length ? `Filtros, ${ativos.length}` : 'Filtros'; return ativos.map(a => a[1]);
+}
+/* bairro com mais imóveis primeiro; os pequenos vão para Outros */
+const conta = b => IMOVEIS.filter(i => i.onde === b).length, BAIRROS = [...new Set(IMOVEIS.map(i => i.onde))].filter(b => b && b !== 'São Luís' && conta(b) > 9).sort((a, b) => conta(b) - conta(a));
+$('.filtro').innerHTML = '<div class="bairros"><i class="pilula" aria-hidden="true"></i>' + ['Todos', ...BAIRROS, 'Outros'].map((b, n) => `<button type="button" aria-pressed="${!n}">${E(b)}</button>`).join('') + '</div>';
+const largo = matchMedia('(min-width:901px)'), botaoMais = $('.mais'), PASSO = () => largo.matches ? 12 : 8; let mostra = 0, achados = [];
+function filtrar(manter) {
+  const bairro = $('.filtro [aria-pressed=true]').textContent, usa = pintarFiltros(), antigos = $('#antigos').checked, aluga = F.neg === 'Alugar', chave = i => (aluga ? i.aluguel : i.valor) || 0, dentro = (v, [a, b]) => !a && b === Infinity || v > 0 && v >= a && v <= b;
+  const passa = i => (bairro === 'Todos' || (bairro === 'Outros' ? !BAIRROS.includes(i.onde) : i.onde === bairro)) && (aluga ? i.aluguel : F.neg ? i.valor || !i.aluguel : true) && (!F.tipo || i.tipo === F.tipo)
+    && dentro(chave(i), F.valor) && dentro(areaDe(i), F.area) && Object.keys(NOMES).every(k => !F[k] || i[k] >= F[k]);
+  const todos = IMOVEIS.map((i, n) => n).filter(n => passa(IMOVEIS[n])), novos = todos.filter(n => !velho(IMOVEIS[n])), ordem = $('#ordem').selectedIndex; achados = antigos ? todos : novos;
+  if (ordem) achados = [...achados].sort((a, b) => { const A = IMOVEIS[a], B = IMOVEIS[b]; return ordem === 1 ? (chave(A) || 1e12) - (chave(B) || 1e12) : ordem === 2 ? chave(B) - chave(A) : areaDe(B) - areaDe(A); });
+  if (manter !== true) mostra = PASSO(); $('.grade').innerHTML = achados.slice(0, mostra).map(cartao).join('');
+  const resto = achados.length - mostra, fora = todos.length - novos.length, quantos = `${achados.length} ${achados.length === 1 ? 'imóvel' : 'imóveis'}`;
+  botaoMais.hidden = resto <= 0; botaoMais.textContent = `Mostrar mais`;
+  $('.resumo .conta').innerHTML = quantos; filtros.querySelector('[value=ver]').textContent = achados.length ? `Ver ${quantos}` : 'Nenhum imóvel assim';
+  const nada = $('.nada'); nada.hidden = !!achados.length; nada.innerHTML = achados.length ? '' : fora && !antigos ? `Nenhum anúncio recente assim. <button type="button">Ver ${fora === 1 ? 'o antigo' : `os ${fora} antigos`}</button>` : 'Nenhum imóvel assim. Tire um filtro.';
+  mapa3d?.filtrar(usa.length || bairro !== 'Todos' ? new Set(todos) : null); ligar();
+}
+$$('.filtro button').forEach(b => b.addEventListener('click', () => { $$('.filtro button').forEach(o => o.setAttribute('aria-pressed', o === b)); filtrar(); marcar(true); }));
+const limpar = () => { F = ZERO(); $('#antigos').checked = false; filtrar(); };
+filtros.addEventListener('click', e => {
+  if (e.target === filtros) return filtros.close(); const b = e.target.closest('button'); if (!b) return; const k = b.closest('.campo')?.dataset.k, v = b.dataset.v;
+  if (b.value === 'limpa') return limpar(); if (b.value) return filtros.close(); if (v === undefined) return;
+  F[k] = NOMES[k] ? +v : v; if (k === 'neg') F.valor = [0, Infinity]; filtrar();
+});
+filtros.addEventListener('change', e => { if (e.target.id === 'antigos') filtrar(); });
+filtros.addEventListener('input', e => { const c = e.target.closest('.campo'); if (!c?.dataset.k) return; const R = regua(c.dataset.k), [a, b] = c.querySelectorAll('input'); if (+a.value >= +b.value) { if (e.target === a) a.value = b.value - 1; else b.value = +a.value + 1; } F[c.dataset.k] = [R[a.value], R[b.value]]; filtrar(); });
+filtros.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+$('.ativos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (!b.dataset.k) return limpar(); F[b.dataset.k] = ZERO()[b.dataset.k]; if (b.dataset.k === 'neg') F.valor = [0, Infinity]; filtrar(); });
+$('.resumo').addEventListener('change', filtrar); $('.resumo .abrir').addEventListener('click', () => { filtros.showModal(); document.documentElement.style.overflow = 'hidden'; });
+$('.nada').addEventListener('click', e => { if (e.target.closest('button')) { $('#antigos').checked = true; filtrar(); } });
+largo.addEventListener('change', () => { filtrar(); });
+botaoMais.addEventListener('click', () => { const de = mostra; mostra += PASSO() * 2; filtrar(true); $$('.cartao')[de]?.querySelector('.leva').focus({preventScroll: true}); });
+
+/* barra de bairros: arrasta com o mouse e solta com embalo; no celular o dedo já faz isso sozinho */
+const trilho = $('.bairros'), pilula = $('.pilula'); filtrar();
+let pega = null, gota = null, embalo = 0, arrastou = false;
+function pontas() {
+  const resto = trilho.scrollWidth - trilho.clientWidth;
+  trilho.classList.toggle('rola', resto > 1);
+  trilho.style.setProperty('--e', Math.min(36, Math.max(0, trilho.scrollLeft)) + 'px');
+  trilho.style.setProperty('--d', Math.min(36, Math.max(0, resto - trilho.scrollLeft)) + 'px');
+}
+function marcar(rolar) {
+  if (gota) return;
+  const b = $('.filtro [aria-pressed=true]');
+  pilula.style.width = b.offsetWidth + 'px'; pilula.style.translate = b.offsetLeft + 'px'; pilula.style.scale = '';
+  if (rolar) trilho.scrollTo({left: b.offsetLeft - (trilho.clientWidth - b.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  pontas();
+}
+trilho.addEventListener('scroll', pontas, {passive: true});
+new ResizeObserver(() => marcar()).observe(trilho); document.fonts?.ready.then(() => marcar());
+trilho.addEventListener('pointerdown', e => {
+  cancelAnimationFrame(embalo); arrastou = false;
+  const dono = e.target.closest('[aria-pressed=true]');
+  if (dono && !gota && e.isPrimary && e.button === 0) return pegarGota(e, dono);
+  if (e.pointerType === 'mouse' && e.button === 0) pega = {x: e.clientX, de: trilho.scrollLeft, passos: [[e.timeStamp, e.clientX]]};
+});
+trilho.addEventListener('pointermove', e => {
+  if (gota) { if (e.pointerId === gota.id) gota.x = e.clientX; return; }
+  if (!pega) return;
+  if (!arrastou) { if (Math.abs(e.clientX - pega.x) < 5) return; arrastou = true; trilho.setPointerCapture(e.pointerId); trilho.classList.add('pega'); }
+  trilho.scrollLeft = pega.de - (e.clientX - pega.x);
+  pega.passos.push([e.timeStamp, e.clientX]); pega.passos = pega.passos.filter(q => e.timeStamp - q[0] < 90);
+});
+function soltar(e) {
+  if (!pega) return;
+  const [t0, x0] = pega.passos[0], dt = e.timeStamp - t0; pega = null; trilho.classList.remove('pega');
+  if (!arrastou || dt <= 0 || dt > 200 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let v = (x0 - e.clientX) / dt, pos = trilho.scrollLeft, antes = performance.now();   // pixels por milissegundo
+  embalo = requestAnimationFrame(function anda(agora) {
+    const d = Math.max(0, Math.min(40, agora - antes)); antes = agora;
+    pos += v * d; v *= Math.exp(-d / 325); trilho.scrollLeft = pos;
+    if (Math.abs(v) > .02) embalo = requestAnimationFrame(anda);
+  });
+}
+trilho.addEventListener('pointerup', soltar); trilho.addEventListener('pointercancel', soltar);
+addEventListener('pointerup', soltar);   // soltou fora da barra sem ter arrastado
+trilho.addEventListener('click', e => { if (arrastou) { e.stopPropagation(); e.preventDefault(); arrastou = false; } }, true);
+/* a pílula também arrasta: segue o dedo, muda de largura no caminho e, ao soltar, escolhe o bairro mais perto */
+const meio = b => b.offsetLeft + b.offsetWidth / 2;
+function pegarGota(e, dono) {
+  const bs = $$('.bairros button'), caixa = trilho.getBoundingClientRect(), centro = meio(dono);
+  const g = gota = {id: e.pointerId, x: e.clientX, x0: e.clientX, centro, perto: dono, dono, mexeu: false, folga: e.clientX - caixa.left + trilho.scrollLeft - centro};
+  trilho.setPointerCapture(e.pointerId); trilho.classList.add('solta'); pilula.style.scale = '1.06 1.14';
+  let antes = performance.now();
+  requestAnimationFrame(function segue(agora) {
+    if (gota !== g) return;
+    const dt = Math.max(1, Math.min(40, agora - antes)); antes = agora;
+    g.mexeu ||= Math.abs(g.x - g.x0) > 4;
+    if (g.mexeu) {
+      const {left, right} = trilho.getBoundingClientRect(), beira = 56;   // perto da ponta, a barra anda junto
+      const puxa = g.x > right - beira ? g.x - right + beira : g.x < left + beira ? g.x - left - beira : 0;
+      trilho.scrollLeft += Math.max(-1, Math.min(1, puxa / beira)) * dt * .7;
+      const alvo = Math.max(meio(bs[0]), Math.min(meio(bs.at(-1)), g.x - left + trilho.scrollLeft - g.folga)), passo = (alvo - g.centro) * (1 - Math.exp(-dt / 45));
+      g.centro += passo;
+      const k = Math.max(0, Math.min(bs.length - 2, bs.findLastIndex(b => meio(b) <= g.centro))), A = bs[k], B = bs[k + 1], f = Math.max(0, Math.min(1, (g.centro - meio(A)) / (meio(B) - meio(A))));
+      const largura = A.offsetWidth + (B.offsetWidth - A.offsetWidth) * f, estica = Math.min(.14, Math.abs(passo) / dt * .12);
+      pilula.style.width = largura + 'px'; pilula.style.translate = g.centro - largura / 2 + 'px'; pilula.style.scale = `${1.06 + estica} ${1.14 - estica}`;
+      g.perto = f < .5 ? A : B; bs.forEach(b => b.classList.toggle('perto', b === g.perto));
+    }
+    requestAnimationFrame(segue);
+  });
+}
+function soltarGota(e) {
+  if (!gota || e.pointerId !== gota.id) return;
+  const {perto, dono, mexeu} = gota; gota = null;
+  trilho.classList.remove('solta'); $$('.perto').forEach(b => b.classList.remove('perto'));
+  if (mexeu && perto !== dono && e.type === 'pointerup') perto.click(); else marcar(true);
+}
+for (const ev of ['pointerup', 'pointercancel']) trilho.addEventListener(ev, soltarGota);
+trilho.addEventListener('lostpointercapture', e => { if (e.target === trilho) soltarGota(e); });   // o do botão chega aqui logo no começo do toque e não conta
+/* com o dedo na pílula, o gesto é só dela: sem isso a página ou a barra rolam no lugar */
+trilho.addEventListener('touchstart', e => { if (e.target.closest('[aria-pressed=true]') && e.cancelable) e.preventDefault(); }, {passive: false});
+trilho.addEventListener('touchmove', e => { if (gota && e.cancelable) e.preventDefault(); }, {passive: false});
+trilho.addEventListener('contextmenu', e => { if (gota) e.preventDefault(); });
+/* mapa 3D: só baixa quando a pessoa está chegando nele */
+function verNoMapa(n, como = 'irPara') { if (!cidade.classList.contains('cheia')) cidade.scrollIntoView({block: 'center', behavior: 'smooth'}); if (mapa3d) mapa3d[como](n); else irDepois = [n, como]; }
+const THREE = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js', espera = $('.espera');
+const olhoMapa = new IntersectionObserver(([e]) => { if (e.isIntersecting) { olhoMapa.disconnect(); abrirMapa(); } }, {rootMargin: '900px'}); olhoMapa.observe(cidade);
+/* internet ruim: o desenho parado já está na tela, cada pedaço tenta de novo sozinho e o que já chegou não baixa outra vez */
+async function insiste(f) {
+  for (let n = 0; ; n++) try { return await f(n); } catch (erro) {
+    console.warn('mapa', erro); if (n > 1) espera.firstElementChild.textContent = 'A internet está fraca. Continuo tentando abrir o mapa.';
+    await new Promise(r => { setTimeout(r, Math.min(15000, 1000 * 2 ** n)); addEventListener('online', r, {once: true}); });
+  }
+}
+const baixa = u => insiste(async () => { const r = await fetch(u, {signal: AbortSignal.timeout?.(120000)}); if (!r.ok) throw Error(r.status); return r.json(); });
+async function abrirMapa() {
+  const [T, dados, modulo] = await Promise.all([insiste(n => import(THREE + (n ? '?v=' + n : ''))), baixa('mapa.json'), insiste(n => import('./mapa.js' + (n ? '?v=' + n : '')))]);
+  try { mapa3d = await modulo.default(T, dados, cidade, IMOVEIS, abrirFicha, {preco, curtinho, E, foto, velho, abre, bairros: BAIRROS}); }
+  catch (erro) { console.warn('mapa', erro); espera.firstElementChild.textContent = 'Este aparelho não abre o mapa em 3D. Use a lista de imóveis.'; return; }
+  filtrar(true);
+  if (irDepois) mapa3d[irDepois[1]](irDepois[0]);
+  await mapa3d.casas(await baixa('casas-1.json')); await mapa3d.casas(await baixa('casas-2.json'));
+}
+/* destaques e prateleira: tudo na própria página */
+const DEST = DESTAQUES.map(d => ({...d, n: IMOVEIS.findIndex(i => i.id === d.id)})).filter(d => d.n >= 0 && !IMOVEIS[d.n].vendido);
+const vitral = $('.vitral');
+vitral.innerHTML = DEST.map(({n, fotos}) => { const i = IMOVEIS[n]; return `<li class="peca"><div class="fotos">${fotos.map(([f, w, h], q) => `<img ${q ? 'data-src' : 'class="on" src'}="${E(f)}" width="${w}" height="${h}" alt="${q ? '' : titulo(i)}" decoding="async">`).join('')}<span class="bairro">${E(i.onde)}</span></div>
+  <h3>${E(i.nome)}</h3><p class="preco">${preco(i)}</p>${abre(n, `${titulo(i)}, ${preco(i)}, ${i.video ? 'ver o vídeo' : 'ver no Instagram'}`, 'class="leva"')}</li>`; }).join('');
+/* as fotos trocam uma peça por vez, só com a peça na tela e sem o mouse em cima; cada foto só baixa na hora de aparecer */
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const vendo = new Set(), olhoPeca = new IntersectionObserver(L => L.forEach(e => e.isIntersecting ? vendo.add(e.target) : vendo.delete(e.target)), {threshold: .5}), pecas = $$('.peca'); let vez = 0;
+  pecas.forEach(p => olhoPeca.observe(p));
+  setInterval(async () => {
+    const naTela = pecas.filter(p => vendo.has(p)); if (!naTela.length || document.hidden || ficha.open) return;
+    const p = naTela[vez++ % naTela.length]; if (p.matches(':hover,:focus-within') || Date.now() - (p.troca ?? 0) < 4000) return;
+    const a = p.querySelector('.on'), b = a.nextElementSibling?.matches('img') ? a.nextElementSibling : p.querySelector('img');
+    if (b.dataset.src) { b.src = b.dataset.src; delete b.dataset.src; }
+    try { await b.decode(); a.classList.remove('on'); b.classList.add('on'); p.troca = Date.now(); } catch {}
+  }, 1500);
+}
+$('#destaques').hidden = !DEST.length;
+/* na prateleira, primeiro os anúncios recentes que têm vídeo */
+const fita = $('.fita'), usados = new Set(DEST.map(d => d.n)), nomes = new Set(), livres = IMOVEIS.map((i, n) => n).filter(n => !velho(IMOVEIS[n]) && !usados.has(n)).sort((a, b) => !!IMOVEIS[b].video - !!IMOVEIS[a].video).filter(n => { const k = titulo(IMOVEIS[n]); return !nomes.has(k) && nomes.add(k); });   // um de cada prédio
+fita.innerHTML = livres.slice(0, 14).map(cartao).join('') + `<li class="todos"><a href="#imoveis">Ver os ${AGORA.length} imóveis</a></li>`;
+for (const f of [vitral, fita]) {   // setas de cada fileira
+  const passa = f.parentElement.querySelector('.passa'), [a, b] = passa.children, bordas = () => { a.disabled = f.scrollLeft < 8; b.disabled = f.scrollLeft > f.scrollWidth - f.clientWidth - 8; };
+  passa.addEventListener('click', e => { const s = e.target.closest('button'); if (s) f.scrollBy({left: s.value * f.clientWidth * (f === vitral ? 1 : .7), behavior: 'smooth'}); }); f.addEventListener('scroll', bordas, {passive: true}); addEventListener('resize', bordas); bordas();
+}
+$('#destaques').addEventListener('click', noCartao);
+const pedido = IMOVEIS.findIndex(i => location.hash === '#imovel-' + i.id); if (pedido >= 0) abrirFicha(pedido);
+/* filme: baixa todos os quadros comprimidos, mas só deixa abertos na memória os que estão perto do scroll */
+const FILMES = {largo: [299, 1600, 900], alto: [299, 720, 1280]};   // arquivos em filme/largo e filme/alto, e o tamanho deles
+const filme = $('.filme'), palco = $('.palco'), tela = $('.palco canvas'), ctx = tela.getContext('2d', {alpha: false});
+const cab = $('#cab'), veu = $('.veu'), baixo = $('.baixo');
+const aqui = new IntersectionObserver(L => L.forEach(e => { const a = $(`.baixo [href="#${e.target.id}"]`); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), {rootMargin: '-50% 0px'}); aqui.observe($('#imoveis')); aqui.observe($('#mapa'));
+const parado = matchMedia('(prefers-reduced-motion:reduce)').matches, dedo = matchMedia('(pointer:coarse)').matches;
+const poupar = navigator.connection?.saveData;   // só quando a pessoa ligou a economia de dados: o palpite "3g" do navegador erra muito
+const cenas = [[$('.abre'), -1, -1, .06, .12]];
+const faixa = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+let pasta, total = 0, fontes, abertos = new Map(), abrindo = new Set(), ultimo, meta = 0, lado = 1, salto = 1, antiga = 0;
+let atual = 0, antes = 0, mexeu = 0, ativo = false, curso = 1, fimFilme = 0;
+
+/* o resto do filme desce logo que a página abre, antes do primeiro scroll. Com economia de dados, só se a pessoa rolar */
+const rolou = new Promise(ok => { if (scrollY > 0) ok(); for (const e of ['scroll', 'wheel', 'touchstart', 'keydown']) addEventListener(e, ok, {once: true, passive: true}); if (!poupar) document.readyState === 'complete' ? ok() : addEventListener('load', ok, {once: true}); });
+function carregar() {
+  const nova = innerWidth / innerHeight < .8 ? 'alto' : 'largo';
+  if (nova === pasta || parado) return;
+  pasta = nova; [total, tela.width, tela.height] = FILMES[nova];
+  abertos.forEach(b => b.close()); abertos = new Map(); abrindo = new Set(); ultimo = null;
+  const lista = fontes = Array(total), fila = [], ja = new Set();
+  for (let n = 0; n < (poupar ? 2 : 12); n++) fila.push(n);
+  const puxa = async () => {
+    while (lista === fontes && fila.length) {
+      if (scrollY > fimFilme && fimFilme) { await new Promise(r => addEventListener('scroll', r, {once: true, passive: true})); continue; }   // já passou do filme: a internet fica para o resto do site
+      const q = fila.shift(), url = `filme/${nova}-${String(q).padStart(2, '0')}.json`;
+      try {
+        if (location.protocol === 'file:') { const im = new Image(); im.src = url; await im.decode(); lista[q] = im; }   // aberto com dois cliques
+        else { const r = await fetch(url); if (!r.ok) continue; for (const [k, b] of await r.json()) lista[k] = b; }
+      } catch { continue; }
+      if (lista === fontes) abrir();
+    }
+  };
+  const cedo = 1, resto = fila.splice(cedo);
+  for (let k = 0; k < 6; k++) puxa();
+  rolou.then(() => { if (lista !== fontes) return; fila.push(...resto); for (let k = 0; k < 6; k++) puxa(); });
+}
+/* 0 = na tela agora. O que vem pela frente vale mais que o que já passou */
+const longe = q => { const d = (q - meta) * lado; return d < 0 ? d * -2.5 : d; };
+const debase = b => { if (Uint8Array.fromBase64) return Uint8Array.fromBase64(b); const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); return u; };
+function abrir() {
+  for (const [q, b] of abertos) if (q % 32 && longe(q) > 14 * salto + 10) { b.close(); abertos.delete(q); }
+  while (abrindo.size < 4) {
+    let q = -1, melhor = Infinity;
+    for (let k = 0; k < total; k++) {
+      if (!fontes[k] || abertos.has(k) || abrindo.has(k)) continue;
+      const l = longe(k), nota = l <= 11 * salto && k % salto === 0 ? l : k % 32 ? Infinity : 1000 + l;
+      if (nota < melhor) { melhor = nota; q = k; }
+    }
+    if (q < 0) return;
+    const guarda = abertos, indo = abrindo; indo.add(q);
+    createImageBitmap(new Blob([debase(fontes[q])], {type: 'image/webp'})).then(b => { if (guarda !== abertos) return b.close(); abertos.set(q, b); pedir(); }, () => { if (guarda === abertos) delete fontes[q]; })
+      .finally(() => { indo.delete(q); if (guarda === abertos) abrir(); });
+  }
+}
+/* pos pode cair entre dois quadros: desenha um e, por cima, o outro meio transparente. A imagem anda em toda atualização da tela */
+function desenhar(pos, dt, parou) {
+  const q = Math.round(pos), ritmo = Math.abs(pos - antiga) / dt * 1000;   // quadros por segundo
+  if (pos !== antiga) lado = pos > antiga ? 1 : -1;
+  antiga = pos;
+  const novo = ritmo > 480 ? 8 : ritmo > 240 ? 4 : ritmo > 120 ? 2 : 1;     // rolou rápido: pula quadros em vez de atrasar
+  if (q !== meta || novo !== salto) { meta = q; salto = novo; abrir(); }
+  let a = Math.floor(pos), b = Math.ceil(pos);
+  while (a >= 0 && !abertos.has(a)) a--;
+  while (b < total && !abertos.has(b)) b++;
+  if (a < 0) a = b; if (b >= total) b = a;
+  if (parou || b - a > 8) a = b = pos - a < b - pos ? a : b;               // parado ou com buraco grande: um quadro só, nítido
+  const A = abertos.get(a), B = abertos.get(b), mistura = b > a ? (pos - a) / (b - a) : 0, chave = `${a} ${b} ${mistura.toFixed(2)}`;
+  if (!A || !B || chave === ultimo) return;
+  ultimo = chave; ctx.globalAlpha = 1; ctx.drawImage(A, 0, 0);
+  if (mistura > .01) { ctx.globalAlpha = mistura; ctx.drawImage(B, 0, 0); }
+}
+/* ao parar, para sempre em cima de um quadro inteiro, sem mistura */
+const emQuadro = p => p <= .02 || p >= .93 ? p : .02 + Math.round((p - .02) / .91 * (total - 1)) / (total - 1) * .91;
+function quadro(agora) {
+  const y = scrollY, rolando = agora - mexeu < 140, livre = faixa(y, 0, curso), alvo = parado ? 0 : rolando ? livre : emQuadro(livre), dt = antes ? Math.min(50, agora - antes) : 16; antes = agora;
+  atual += (alvo - atual) * (1 - Math.exp(-dt / (dedo ? 60 : 100)));   // mesma suavidade em 60, 90 ou 120 Hz
+  if (Math.abs(alvo - atual) < .0001) atual = alvo;
+  if (!parado) desenhar(faixa(atual, .02, .93) * (total - 1), dt, atual === alvo && !rolando);
+  for (const [el, a, b, c, d] of cenas) {
+    const o = Math.min(faixa(atual, a, b), 1 - faixa(atual, c, d));
+    el.style.setProperty('--o', o); el.style.visibility = o > .01 ? 'visible' : 'hidden';
+  }
+  veu.style.opacity = faixa(atual, .1, .19);
+  const noFilme = y < fimFilme - 72; cab.classList.toggle('claro', noFilme); cab.classList.toggle('papel', !noFilme); baixo.classList.toggle('fora', noFilme);
+  ativo = atual !== alvo || rolando && !parado; if (ativo) requestAnimationFrame(quadro); else antes = 0;
+}
+function pedir() { if (!ativo) { ativo = true; requestAnimationFrame(quadro); } }
+function medir() {
+  fimFilme = filme.offsetTop + filme.offsetHeight; curso = Math.max(1, filme.offsetHeight - palco.offsetHeight);
+  carregar(); pedir();
+}
+addEventListener('scroll', () => { mexeu = performance.now(); pedir(); }, {passive: true}); addEventListener('resize', medir); new ResizeObserver(medir).observe(document.body); medir();
+</script>
+</body>
+</html>
