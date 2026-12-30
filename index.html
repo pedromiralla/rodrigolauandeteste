@@ -272,9 +272,9 @@ label.campo input{width:20px;height:20px;margin:0;accent-color:var(--mar)}
 .cartela .fecha{position:absolute;right:4px;bottom:0;min-height:44px;padding:8px 12px;border:0;background:none;color:var(--suave);font-size:14px;cursor:pointer}
 
 /* sobre mim, clientes */
-.corretor{display:grid;grid-template-columns:5fr 7fr;gap:clamp(56px,6vw,88px) clamp(40px,6vw,88px);align-items:center}
+.corretor{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(56px,6vw,88px) clamp(40px,6vw,88px);align-items:center}
 .retrato{position:relative;margin:0 24px 24px 0;padding:12px;box-shadow:inset 0 0 0 1px var(--linha)}
-.retrato img{display:block;width:100%;height:auto}
+.retrato img{display:block;width:260px;height:auto}   /* a foto do Instagram só existe aqui com 150 px: maior que isto borra */
 .retrato figcaption{position:absolute;right:-24px;bottom:-24px;padding:16px 24px;background:var(--mar);color:var(--escrito);font-size:15px;line-height:1.35}
 .retrato strong{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
 .eu h2{font-size:clamp(30px,3.9vw,54px);line-height:1.12}
@@ -328,7 +328,7 @@ footer .fim{grid-column:1/-1;font-size:14px;max-width:90ch}
   .fatos{font-size:14px;line-height:1.45}
   .mais{width:100%;margin-top:32px}
   .corretor{grid-template-columns:minmax(0,1fr);gap:48px}
-  .retrato{margin-right:12px}.retrato figcaption{right:-12px;padding:12px 18px}
+  .retrato{justify-self:start;margin-right:12px}.retrato figcaption{right:-12px;padding:12px 18px}
   .falas{grid-template-columns:1fr;gap:20px}
   .vitral{grid-auto-columns:78%;gap:16px;margin:20px calc(var(--borda)*-1) 0;padding:0 var(--borda);scroll-padding:0 var(--borda)}
   .peca .bairro{left:12px;bottom:12px}
@@ -432,7 +432,7 @@ footer .fim{grid-column:1/-1;font-size:14px;max-width:90ch}
 </section>
 
 <section class="corretor" id="sobre">
-  <figure class="retrato"><img src="retrato.webp" alt="Rodrigo Lauande" width="1000" height="1250" loading="lazy"><figcaption><strong>Rodrigo Lauande</strong>CRECI-MA 7330</figcaption></figure>
+  <figure class="retrato"><img src="perfil.webp" alt="Rodrigo Lauande" width="480" height="480" loading="lazy"><figcaption><strong>Rodrigo Lauande</strong>CRECI-MA 7330</figcaption></figure>
   <div class="eu">
     <h2>Para cada fase da sua vida, conte comigo.</h2>
     <ul><li>Venda e aluguel de imóveis em São Luís</li><li>Mais de 500 imóveis anunciados desde 2023</li><li>Eu mesmo gravo e mostro por dentro antes da visita</li></ul>
